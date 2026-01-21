@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bếp Nhẹ Đầu - Tối nay không cần nghĩ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Japanese Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Yomogi&display=swap" rel="stylesheet">
+    <!-- Vietnamese Compatible Fonts (Added for subtitle) -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            background-color: #fdfbf7;
+            color: #5d4037;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        h1, h2, h3, .handwritten {
+            font-family: 'Yomogi', cursive;
+        }
+
+        /* Vietnamese Font Class */
+        .vn-font {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        /* Custom Utilities */
+        .text-brown-primary { color: #5d4037; }
+        .text-orange-accent { color: #ed8936; }
+        .bg-cream { background-color: #fdfbf7; }
+        .bg-soft-orange { background-color: #fffaf0; }
+        
+        /* Paper Effect */
+        .paper-card {
+            background-color: white;
+            box-shadow: 2px 4px 15px rgba(0,0,0,0.05);
+            border-radius: 2px;
+            position: relative;
+            background-image: linear-gradient(0deg, transparent 24%, #e1e1e1 25%, #e1e1e1 26%, transparent 27%, transparent 74%, #e1e1e1 75%, #e1e1e1 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, #e1e1e1 25%, #e1e1e1 26%, transparent 27%, transparent 74%, #e1e1e1 75%, #e1e1e1 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            background-color: #fff;
+        }
+        
+        .paper-plain {
+            background-color: white;
+            box-shadow: 3px 5px 10px rgba(93, 64, 55, 0.1);
+            border: 1px solid #f0e6d2;
+        }
+
+        /* Masking Tape Effect */
+        .tape {
+            background-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            position: absolute;
+            height: 35px;
+            width: 120px;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            z-index: 10;
+            border-left: 1px dashed rgba(0,0,0,0.1);
+            border-right: 1px dashed rgba(0,0,0,0.1);
+        }
+        .tape-corner {
+            background-color: rgba(237, 137, 54, 0.3);
+            height: 30px;
+            width: 80px;
+            position: absolute;
+            z-index: 10;
+        }
+
+        /* Hero Image - handled via HTML tag now */
+        .hero-container {
+            /* Basic setup */
+        }
+
+        /* Crayon Button */
+        .btn-crayon {
+            background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' viewBox='0 0 100 100' version='1.1' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 H100 V100 H0 Z' fill='%23ed8936'/%3E%3C/svg%3E");
+            background-color: #ed8936;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            border: 2px solid #5d4037;
+            box-shadow: 2px 3px 0px #5d4037;
+            transition: all 0.2s ease;
+        }
+        .btn-crayon:hover {
+            transform: translateY(-2px);
+            box-shadow: 4px 5px 0px #5d4037;
+        }
+        .btn-crayon:active {
+            transform: translateY(1px);
+            box-shadow: 1px 1px 0px #5d4037;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(1deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(1deg); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Zalo Icon Style */
+        .icon-zalo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-family: sans-serif;
+            border-radius: 10px;
+            background-color: #0068FF;
+            color: white;
+            font-size: 10px;
+            width: 28px;
+            height: 28px;
+            line-height: 1;
+        }
+        
+        /* Steps Connector Line */
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background-color: #fed7aa;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+        @media (max-width: 768px) {
+            .step-connector::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased leading-relaxed">
+
+    <!-- Navigation (Simple) -->
+    <nav class="w-full py-4 px-4 md:px-6 fixed top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm border-b border-orange-100 transition-all duration-300">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <!-- Logo Section -->
+            <div class="flex flex-col items-start">
+                <!-- 
+                     ★ロゴ画像の指定場所★
+                     ・ファイル名: logo.png
+                     ・画像が見つからない場合は、自動的に仮のロゴ画像(Bếp Nhẹ Đầu)が表示されます。
+                -->
+                <img src="logo.png" alt="Bếp Nhẹ Đầu" class="h-10 md:h-12 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/200x80/ed8936/ffffff?text=Bếp+Nhẹ+Đầu';">
+                
+                <div class="text-xs md:text-sm text-gray-500 vn-font tracking-wide mt-1 ml-1">
+                    Tối nay không cần nghĩ
+                </div>
+            </div>
+            
+            <!-- Social Icons Section -->
+            <div class="flex items-center space-x-2 md:space-x-3">
+                <a href="#" target="_blank" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:scale-110 transition shadow-sm" title="Facebook">
+                    <i class="fab fa-facebook-f text-sm md:text-lg"></i>
+                </a>
+                <a href="#" target="_blank" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition shadow-sm" title="TikTok">
+                    <i class="fab fa-tiktok text-sm md:text-lg"></i>
+                </a>
+                <a href="#" target="_blank" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 text-white flex items-center justify-center hover:scale-110 transition shadow-sm" title="Instagram">
+                    <i class="fab fa-instagram text-sm md:text-lg"></i>
+                </a>
+                <a href="#" target="_blank" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-500 text-white flex items-center justify-center hover:scale-110 transition shadow-sm overflow-hidden" title="Zalo">
+                    <span class="font-sans font-black text-[10px] md:text-xs tracking-tighter">Zalo</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Top Visual (First View) -->
+    <!-- 
+        UPDATE: Changed from 'h-[80vh]' to 'min-h-[80vh] h-auto' and added 'py-28' 
+        to ensure content is not clipped even if the logo is large.
+    -->
+    <header class="relative w-full min-h-[80vh] h-auto flex items-center justify-center mt-16 text-center px-4 py-28 overflow-hidden">
+        
+        <!-- 
+             ★トップ背景画像の指定場所★
+             ・ファイル名: top-visual.jpg
+             ・画像が見つからない場合は、自動的に仮のイメージ画像が表示されます。
+        -->
+        <img src="top-visual.jpg" alt="Background" class="absolute inset-0 w-full h-full object-cover -z-20" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556910103-1c02745a30bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80';">
+        
+        <!-- Light Overlay (明るいクリーム色のフィルター) -->
+        <div class="absolute inset-0 bg-[#fffaf0] opacity-30 -z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-transparent to-transparent -z-10"></div>
+        
+        <div class="relative z-10 max-w-3xl mx-auto bg-white/90 p-10 rounded-2xl shadow-xl backdrop-blur-sm border-2 border-white transform rotate-1">
+            <div class="tape"></div>
+            
+            <div class="mb-6">
+                <!-- 
+                     ★メインロゴ画像の指定場所★
+                     ここも 'logo.png' を読み込んでいます。
+                -->
+                <!-- Logo: No rotation, Larger size -->
+                <img src="logo.png" alt="Bếp Nhẹ Đầu" class="h-48 md:h-64 w-auto mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/300x100/ed8936/ffffff?text=Bếp+Nhẹ+Đầu';">
+                
+                <p class="text-xl md:text-2xl text-gray-600 vn-font mt-2 font-bold tracking-wide">
+                    Tối nay không cần nghĩ
+                </p>
+            </div>
+
+            <p class="text-lg md:text-xl mb-4 font-bold text-brown-primary tracking-wider bg-orange-100 inline-block px-3 py-1 rounded-sm transform rotate-1">
+                ママへの手紙
+            </p>
+            
+            <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-6 text-brown-primary handwritten">
+                「今日、何食べよう？」を<br>
+                考えなくていい夜を、<br>
+                あなたに。
+            </h1>
+            <p class="text-gray-600 mt-2 md:text-lg handwritten">
+                バタバタした夕方から、<br class="md:hidden">ゆとりと笑顔がある夕方へ。
+            </p>
+        </div>
+    </header>
+
+    <!-- 2. Intro: The Letter -->
+    <section class="py-20 px-4 relative">
+        <div class="max-w-2xl mx-auto paper-plain p-8 md:p-12 transform -rotate-1 relative">
+            <div class="absolute -top-4 -right-4 w-24 h-24 bg-red-100 rounded-full flex items-center justify-center transform rotate-12 border-4 border-white shadow-md opacity-80">
+                <span class="text-red-400 font-bold text-xs text-center leading-tight handwritten">ALWAYS<br>THANK<br>YOU</span>
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center handwritten text-brown-primary border-b-2 border-dashed border-orange-200 pb-4 leading-relaxed">
+                仕事に家事に、<br class="md:hidden">育児にと毎日がんばるお母さんへ
+            </h2>
+            
+            <div class="space-y-6 text-lg leading-loose handwritten">
+                <p>
+                    仕事に、家事に、子育て。<br>
+                    毎日、本当にお疲れ様です。
+                </p>
+                <p>
+                    せめて、晩ごはん作りくらいは<br>
+                    もう少し、肩の力を抜いてもいいと思うのです。
+                </p>
+                <p class="font-bold text-orange-700 bg-orange-50 inline-block px-2 transform -rotate-1">
+                    「何を作ろう？」と悩む時間から、解放される日常を。
+                </p>
+                <p>
+                    ママが笑顔なら、家族もきっと嬉しいから。<br>
+                    私たちは、あなたのキッチンを少しだけお手伝いする<br>
+                    「下ごしらえ」のパートナーです。
+                </p>
+            </div>
+            
+            <div class="mt-8 text-right font-cursive text-xl text-gray-400">
+                Bếp Nhẹ Đầu より
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Solution -->
+    <section class="py-16 px-4 bg-orange-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-bold mb-2 inline-block">役割分担</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brown-primary handwritten">
+                    面倒なことは、<br class="md:hidden">私たちに任せてください
+                </h2>
+                <p class="mt-4 text-lg">おいしいところだけ、あなたが受け取ってください。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- We Do -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-orange-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-orange-300"></div>
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-orange-500 text-2xl">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">私たちがやること</h3>
+                        <p class="text-sm text-gray-500">料理の前の「ひと手間」</p>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                            <span>「今日何食べよう…」と<br>悩んで献立を決める</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                            <span>重い荷物を持って買い物</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                            <span>野菜の皮をむいたり、<br>肉や野菜を洗って切る</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- You Do -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-green-100 relative overflow-hidden transform md:translate-y-4">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-green-300"></div>
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-2xl">
+                            <i class="fas fa-smile-wink"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">あなたがやること</h3>
+                        <p class="text-sm text-gray-500">最後の「おいしい仕上げ」</p>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-heart text-red-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span>袋を開けて、お鍋に入れる</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-heart text-red-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span>炒める音や香りを楽しむ</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-heart text-red-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span>「いつもの味付け」で仕上げる</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-yellow-50 rounded-lg text-sm border border-yellow-200">
+                        包丁もまな板も汚れません。<br>
+                        でも、「私が作った」温かさは食卓へ。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Promises -->
+            <div class="mt-16 bg-white p-8 rounded-3xl shadow-sm border-4 border-dashed border-orange-200 relative">
+                <h3 class="text-center text-2xl font-bold mb-8 handwritten text-brown-primary">
+                    <i class="fas fa-seedling text-green-500 mr-2"></i>家族の体を作るものだから、3つの約束
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2 text-orange-400"><i class="fas fa-sun"></i></div>
+                        <h4 class="font-bold mb-2">1. 毎日、丁寧に準備</h4>
+                        <p class="text-sm text-gray-600">作り置きはしません。新鮮な食材をひとつひとつ準備します。</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-2 text-blue-400"><i class="fas fa-tint"></i></div>
+                        <h4 class="font-bold mb-2">2. 丁寧に洗浄・下処理</h4>
+                        <p class="text-sm text-gray-600">泥汚れを落とし、丁寧に洗っています。袋から出してそのままお鍋へ。</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-2 text-green-400"><i class="fas fa-leaf"></i></div>
+                        <h4 class="font-bold mb-2">3. 余計なものは使いません</h4>
+                        <p class="text-sm text-gray-600">家庭にある調味料を中心に。保存料などはできるだけ使わない方針です。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Usage Flow -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-10 handwritten text-brown-primary">
+                <i class="fas fa-truck-moving text-orange-400 mr-2"></i>ご利用の流れ
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+                <!-- Step 1 -->
+                <div class="relative z-10 step-connector md:mb-0 mb-8">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3 border-4 border-white shadow-md">
+                        <i class="fab fa-facebook-messenger text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">1. チャットで注文</h3>
+                    <p class="text-sm text-gray-500">FacebookかZaloで<br>メニューを選ぶ</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative z-10 step-connector md:mb-0 mb-8">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3 border-4 border-white shadow-md">
+                        <i class="fas fa-box-open text-2xl text-orange-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">2. 食材が届く</h3>
+                    <p class="text-sm text-gray-500">ご指定の時間に<br>お届けします</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative z-10 step-connector md:mb-0 mb-8">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3 border-4 border-white shadow-md">
+                        <i class="fas fa-fire-burner text-2xl text-red-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">3. お鍋へGO!</h3>
+                    <p class="text-sm text-gray-500">下処理済みなので<br>包丁いらず</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 border-4 border-white shadow-md">
+                        <i class="fas fa-utensils text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">4. いただきます</h3>
+                    <p class="text-sm text-gray-500">家族団らんの<br>時間を楽しんで</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Examples -->
+    <section class="py-16 px-4 bg-orange-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-brown-primary handwritten mb-4">
+                    どんなごはんが届くの？
+                </h2>
+                <div class="inline-block bg-white px-6 py-2 rounded-full border-2 border-orange-200 shadow-sm">
+                    <i class="fas fa-users text-orange-500 mr-2"></i>
+                    <span class="font-bold text-brown-primary">1セットで家族4人分（大人2人＋子供2人）</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Menu Item 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-gray-200 relative">
+                        <!-- Placeholder Image: Vietnamese Sour Soup -->
+                        <img src="https://images.unsplash.com/photo-1594977934418-4e8992ba0900?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Canh Chua" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold handwritten mb-2 text-orange-800">Canh Chua（酸っぱいスープ）</h3>
+                        <p class="text-sm text-gray-600">お魚や野菜がたっぷり。甘酸っぱいスープは食欲がない日でもご飯が進みます。</p>
+                    </div>
+                </div>
+                <!-- Menu Item 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-gray-200 relative">
+                        <!-- Placeholder Image: Braised Pork -->
+                        <img src="https://images.unsplash.com/photo-1621532057319-389656466fca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Thit Kho" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold handwritten mb-2 text-orange-800">Thịt Kho（豚の角煮）</h3>
+                        <p class="text-sm text-gray-600">じっくり煮込んだような味が、袋から出して温めるだけで完成。子供たちも大好き！</p>
+                    </div>
+                </div>
+                <!-- Menu Item 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-gray-200 relative">
+                        <!-- Placeholder Image: Stir Fry -->
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stir Fry" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold handwritten mb-2 text-orange-800">季節野菜の炒めもの</h3>
+                        <p class="text-sm text-gray-600">その時期に一番おいしい野菜をセレクト。シャキシャキの食感を楽しんで。</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center mt-6 text-gray-500 text-sm">※写真はイメージです。メニューは週替わりでお届けします。</p>
+        </div>
+    </section>
+
+    <!-- 4. Benefit (Smart Choice) -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-start gap-12">
+            <div class="md:w-1/2 relative sticky top-24">
+                <!-- Illustration CSS Composition -->
+                <div class="bg-green-50 w-full aspect-square rounded-full flex items-center justify-center border-8 border-white shadow-xl relative overflow-hidden">
+                    <i class="fas fa-shopping-basket text-9xl text-green-200 absolute -bottom-4 -left-4"></i>
+                    <i class="fas fa-cloud text-6xl text-orange-200 absolute top-10 right-10 floating opacity-80"></i>
+                    <div class="relative z-10 text-center p-6">
+                        <p class="handwritten text-2xl font-bold text-brown-primary transform -rotate-6">
+                            「今日何しよう」<br>悩みゼロ！
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 handwritten text-brown-primary">
+                    買い物代行ではありません。<br>
+                    「献立の悩み」からの解放です。
+                </h2>
+                <div class="space-y-6 text-lg">
+                    <!-- Problem Box -->
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 shadow-inner">
+                        <p class="text-gray-500 text-sm mb-3 font-bold"><i class="fas fa-times-circle text-gray-400 mr-1"></i> 自分でがんばると…</p>
+                        <ul class="list-disc list-inside space-y-3 text-sm md:text-base text-gray-600">
+                            <li>「牛肉が少し必要なだけなのに1パック買って、結局余らせてしまった…」</li>
+                            <li>「買った調味料が使いきれずに棚の奥へ…」</li>
+                            <li>「余り物を出さないように買い物すると、毎日同じようなメニューになってしまう」</li>
+                        </ul>
+                    </div>
+
+                    <!-- Solution Box -->
+                    <div class="bg-orange-50 p-6 rounded-xl border border-orange-200 relative shadow-sm">
+                        <div class="absolute -top-3 -right-3 bg-orange-400 text-white text-xs font-bold px-2 py-1 rounded-full transform rotate-12">解決！</div>
+                        <p class="text-orange-600 font-bold text-sm mb-2"><i class="fas fa-check-circle mr-1"></i> Bếp Nhẹ Đầuなら</p>
+                        <p class="font-bold text-brown-primary mb-2">
+                            必要な分だけが届くから、食材も調味料も無駄がありません。
+                        </p>
+                        <p class="text-sm md:text-base text-brown-primary">
+                            「これがあるから大丈夫」という安心感で、
+                            <span class="bg-yellow-100 px-1">外食やデリバリーの回数も自然と減っていきます。</span>
+                        </p>
+                    </div>
+
+                    <!-- Dietary Education Box -->
+                    <div class="bg-green-50 p-6 rounded-xl border border-green-200 relative shadow-sm">
+                         <div class="absolute -top-3 -right-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full transform -rotate-6">食育にも！</div>
+                        <p class="text-green-700 font-bold text-sm mb-2"><i class="fas fa-carrot mr-1"></i> 子供の健康のために</p>
+                        <p class="text-sm md:text-base text-brown-primary">
+                            いろいろな食材を食べることは健康の基本。<br>
+                            子供のうちから多様な味に触れることで、<span class="border-b-2 border-green-200">偏食も少なくなります。</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Freedom -->
+    <section class="py-16 px-4 bg-orange-100 pattern-grid-lg">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 handwritten">
+                あなたの家庭の味で、<br>完成させてください
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-6 rounded-lg shadow transform rotate-1">
+                    <i class="fas fa-carrot text-3xl text-orange-400 mb-2"></i>
+                    <p class="font-bold">残り野菜をプラス</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow transform -rotate-1">
+                    <i class="fas fa-pepper-hot text-3xl text-red-400 mb-2"></i>
+                    <p class="font-bold">パパ用に辛く</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow transform rotate-2">
+                    <i class="fas fa-child text-3xl text-yellow-400 mb-2"></i>
+                    <p class="font-bold">子供用に薄味で</p>
+                </div>
+            </div>
+            <p class="mt-8 text-lg font-bold text-brown-primary handwritten">
+                「これ、ママの味だね」<br>
+                そう言ってもらえる余白を、大切に残しています。
+            </p>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Reviews Only (FAQ Deleted) -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <!-- Reviews -->
+            <h2 class="text-2xl md:text-3xl font-bold mb-10 text-center handwritten text-brown-primary">
+                <i class="fas fa-heart text-red-400 mr-2"></i>お客様の声
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Review 1 -->
+                <div class="bg-yellow-50 p-6 rounded-2xl shadow-sm border border-yellow-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-yellow-200 absolute top-4 left-4 opacity-50"></i>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">34歳 / 会社員</p>
+                                <p class="text-xs text-gray-500">子供2人</p>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-orange-800 mb-3 handwritten text-lg">献立を考えるストレスがなくなりました！</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            「今日何食べよう？」と考えるのが本当に嫌でした。自分だけなら何でもいいけれど、家族がいるとそうもいかず…。<br>
+                            デリバリーも選ぶのが面倒だし、外食は栄養が気になる。これは栄養バランスも良いし、パパッと作れるので本当に助かっています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-green-50 p-6 rounded-2xl shadow-sm border border-green-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-green-200 absolute top-4 left-4 opacity-50"></i>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">29歳 / 銀行員</p>
+                                <p class="text-xs text-gray-500">子供1人</p>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-green-800 mb-3 handwritten text-lg">「冷蔵庫にある」という安心感</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            仕事で帰りが遅くなると焦ってイライラしがちでしたが、今は「冷蔵庫にキットがあるから大丈夫」と思えるだけで心が軽くなります。<br>
+                            帰ってすぐに温かい料理が出せるので、子供を待たせずに済むのが嬉しいです。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-blue-50 p-6 rounded-2xl shadow-sm border border-blue-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-blue-200 absolute top-4 left-4 opacity-50"></i>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">38歳 / 自営業</p>
+                                <p class="text-xs text-gray-500">子供2人</p>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-blue-800 mb-3 handwritten text-lg">子供の偏食が減りました！</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            自分で作るとどうしても似たようなメニューばかりになりがちで、いつもと違うものを作ると子供が食べてくれませんでした。<br>
+                            でも、このキットで色々な食材や調理法に慣れるうちに、苦手だった野菜も少しずつ食べてくれるようになりました！
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CTA -->
+    <section id="cta" class="py-20 px-4 bg-cream">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="tape-corner" style="top: -10px; left: 50%; transform: translateX(-50%); background-color: rgba(237, 137, 54, 0.2); width: 200px;"></div>
+            
+            <h2 class="text-3xl font-bold mb-6 handwritten text-brown-primary">
+                まずは1回、試してみませんか？
+            </h2>
+            <p class="mb-8 text-lg">
+                毎日頼まなくても大丈夫。<br>
+                「今日は忙しいから」「今日は疲れたから」<br>
+                そんな日のためのお守りとして、<strong class="text-orange-600">Bếp Nhẹ Đầu</strong>を思い出してください。
+            </p>
+
+            <div class="bg-white p-8 rounded-3xl shadow-xl border-4 border-orange-100 inline-block w-full max-w-lg relative">
+                <div class="absolute -top-6 -left-6 transform -rotate-12">
+                    <i class="fas fa-carrot text-6xl text-orange-500 drop-shadow-md"></i>
+                </div>
+                
+                <p class="mb-6 font-bold text-gray-600">
+                    あなたの家庭の味に合うか、<br>まずは味見をするくらいの気持ちで。
+                </p>
+                
+                <div class="space-y-4">
+                    <!-- Facebook Button -->
+                    <a href="https://www.facebook.com/profile.php?id=61586546612382" target="_blank" class="block w-full bg-[#1877F2] hover:bg-blue-700 text-white font-bold text-xl py-5 px-8 rounded-2xl shadow-lg transition transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center group">
+                        <span class="bg-white text-[#1877F2] rounded-full w-8 h-8 flex items-center justify-center mr-3 group-hover:scale-110 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </span>
+                        Facebookでお試し予約する
+                    </a>
+
+                    <!-- Zalo Button (Added) -->
+                    <a href="https://zalo.me/xxxxxxxxx" target="_blank" rel="noopener noreferrer"
+                    class="block w-full bg-[#0068FF] hover:bg-blue-600 text-white font-bold text-xl py-5 px-8 rounded-2xl shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center">
+                    <span class="bg-white text-[#0068FF] rounded-full w-8 h-8 flex items-center justify-center mr-3 font-sans font-black text-sm">
+                        Z
+                    </span>
+                    Zaloでお試し予約する
+                    </a>
+                </div>
+                
+                <p class="mt-3 text-sm text-gray-400">※FacebookページまたはZaloチャットが開きます</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="bg-white border-t border-orange-100 py-12 text-center">
+        <!-- Logo in Footer (Replaced with Image) -->
+        <div class="mb-4 flex justify-center">
+            <img src="logo.png" alt="Bếp Nhẹ Đầu" class="h-16 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/200x80/ed8936/ffffff?text=Bếp+Nhẹ+Đầu';">
+        </div>
+        <p class="text-gray-500 vn-font mb-4 tracking-wider">Tối nay không cần nghĩ</p>
+        <p class="text-xs text-gray-400">© Bếp Nhẹ Đầu. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
